@@ -87,6 +87,12 @@ header{position:absolute;top:56px;left:0;right:0;text-align:center;transition:tr
 .cf{position:absolute;top:-30px;width:14px;height:26px;opacity:.95;animation:fall linear forwards;z-index:25}
 @keyframes fall{to{transform:translateY(1200px) rotate(900deg)}}
 
+#join{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:#040b22}
+#join.on{display:flex}
+#join form{text-align:center}
+#join label{display:block;font-weight:700;letter-spacing:.3em;color:#f8e7a0;margin-bottom:14px}
+#join input{font:700 28px var(--sans);letter-spacing:.2em;text-align:center;padding:12px;border-radius:10px;border:2px solid #e8c25a;background:#0a1a4a;color:#fff;width:300px;text-transform:uppercase}
+#join button{display:block;margin:16px auto 0;padding:12px 30px;font:700 16px var(--sans);border-radius:10px;border:0;background:#e8c25a;color:#040b22;cursor:pointer}
 #cover{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:60}
 #stage.black #cover{opacity:1}
 @media (prefers-reduced-motion:reduce){.rays,.tile::before,.spark{animation:none}}
@@ -116,6 +122,7 @@ header{position:absolute;top:56px;left:0;right:0;text-align:center;transition:tr
   </div>
   <div id="cover"></div>
 </div>
+<div id="join"><form id="jf"><label>KODE RUANG</label><input id="jc" autocomplete="off" maxlength="20" autofocus><button type="submit">HUBUNGKAN</button></form></div>
 
 <script>
 (function(){
@@ -170,7 +177,7 @@ function confetti(){
 
 /* ===== TERAPKAN STATE DARI OPERATOR ===== */
 function apply(p){
-  if(!p||p.v===curV) return; curV=p.v;
+  if(!p||!(p.v>curV)) return; curV=p.v;
   buildGrid(p.total||15,p.picked||[]);
   stage.classList.toggle('title',p.screen==='title');
   stage.classList.toggle('black',p.screen==='black');
@@ -181,8 +188,46 @@ function readPub(){ try{ apply(JSON.parse(localStorage.getItem(K_PUB))); }catch(
 addEventListener('storage',function(e){ if(e.key===K_PUB&&e.newValue){ try{ apply(JSON.parse(e.newValue)); }catch(x){} } });
 try{ var bc=new BroadcastChannel(CH); bc.onmessage=function(e){ apply(e.data); }; }catch(e){}
 setInterval(readPub,500);              /* cadangan bila event tidak terkirim */
-function beat(){ try{ localStorage.setItem(K_ALIVE,String(Date.now())); }catch(e){} }
-setInterval(beat,2000); beat();
+/* ===== RELAY ONLINE (ntfy): terima state dari operator di perangkat lain ===== */
+var K_ROOM='politala_room_v2', K_RELAY='politala_relay_v2', RELAY_DEF='https://ntfy.sh';
+var qs=new URLSearchParams(location.search);
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function clean(r){ return String(r||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+var RELAY=(qs.get('relay')||lsGet(K_RELAY)||RELAY_DEF).replace(/\/+$/,''); if(qs.get('relay')) lsSet(K_RELAY,RELAY);
+var ROOM=clean(qs.get('room')||lsGet(K_ROOM)); if(ROOM) lsSet(K_ROOM,ROOM);
+var es=null, esOpen=false;
+function T(){ return RELAY+'/politala-lucky-'+ROOM; }
+function fromMsg(line){ var m=JSON.parse(line); if(m&&m.event==='message') apply(JSON.parse(m.message)); }
+function connect(){
+  if(!ROOM) return;
+  try{
+    es=new EventSource(T()+'/sse?since=latest');
+    es.addEventListener('open',function(){ esOpen=true; });
+    es.addEventListener('error',function(){ esOpen=false; });
+    es.addEventListener('message',function(e){ try{ fromMsg(e.data); }catch(x){} });
+  }catch(e){}
+}
+function pollRemote(){
+  if(!ROOM||esOpen) return;
+  fetch(T()+'/json?poll=1&since=latest').then(function(r){return r.text();}).then(function(t){
+    var ls=t.trim().split('\n'), l=ls[ls.length-1]; if(l) fromMsg(l);
+  }).catch(function(){});
+}
+setInterval(pollRemote,15000);   /* cadangan bila stream terputus */
+function beat(){
+  try{ localStorage.setItem(K_ALIVE,String(Date.now())); }catch(e){}
+  if(ROOM) fetch(T()+'-alive',{method:'POST',body:'1'}).catch(function(){});
+}
+setInterval(beat,10000); beat();
+setInterval(function(){ try{ localStorage.setItem(K_ALIVE,String(Date.now())); }catch(e){} },2000);
+var join=document.getElementById('join');
+if(!ROOM){ join.classList.add('on'); }
+document.getElementById('jf').addEventListener('submit',function(e){
+  e.preventDefault(); var r=clean(document.getElementById('jc').value); if(!r) return;
+  ROOM=r; lsSet(K_ROOM,ROOM); join.classList.remove('on'); connect(); beat();
+});
+connect();
 
 /* ===== SKALA 16:9, FULLSCREEN, KURSOR ===== */
 function fit(){ var s=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform='translate(-50%,-50%) scale('+s+')'; }
@@ -192,7 +237,7 @@ function toggleFull(){
   if(!document.fullscreenElement){ (d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d); }
   else { (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
 }
-document.addEventListener('keydown',function(e){ if(e.key.toLowerCase()==='f') toggleFull(); });
+document.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT') return; if(e.key.toLowerCase()==='f') toggleFull(); });
 document.addEventListener('dblclick',toggleFull);
 var ct; document.addEventListener('mousemove',function(){ document.body.classList.remove('idle'); clearTimeout(ct); ct=setTimeout(function(){ document.body.classList.add('idle'); },2000); });
 

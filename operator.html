@@ -37,7 +37,10 @@ h2 label{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink);fo
 .stat{padding:12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);line-height:1.5;min-height:74px}
 .stat b{color:var(--gold2)}
 label.f{display:block;margin-top:12px;color:var(--mut);font-size:13px}
-select,textarea,input[type=number]{width:100%;margin-top:4px;padding:9px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.rl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rl input{flex:1;min-width:230px;margin:0}
+.rl code{background:rgba(0,0,0,.4);padding:3px 8px;border-radius:6px;color:var(--gold2);letter-spacing:.1em}
+select,textarea,input[type=number],input[type=text]{width:100%;margin-top:4px;padding:9px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
 textarea{min-height:90px;resize:vertical}
 .chk{display:flex;gap:8px;align-items:center;margin-top:12px}
 .main{width:100%;padding:18px;font-size:19px;font-weight:800;letter-spacing:.06em;margin-top:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);border:0;border-radius:12px}
@@ -106,6 +109,20 @@ summary{cursor:pointer;color:var(--gold2);font-weight:600}
   </section>
 </main>
 
+<section class="card" style="margin-bottom:14px">
+  <h2>Koneksi display (bisa beda perangkat &amp; beda browser)
+    <span><span id="rDot" class="dot"></span> <span id="rT" class="sub">relay: mengecek…</span></span>
+  </h2>
+  <div class="rl">
+    <span class="sub">Kode ruang: <code id="roomC"></code></span>
+    <input type="text" id="lnk" readonly>
+    <button id="bCopy" class="btn sm">Salin tautan</button>
+    <button id="bOpen2" class="btn sm">Buka di sini</button>
+    <button id="bRoom" class="btn sm danger">Kode baru</button>
+  </div>
+  <p class="hint">Buka tautan di komputer/monitor acara (atau buka display.html lalu isi kode ruang). Perangkat apa pun yang memakai kode yang sama akan tersinkron.</p>
+</section>
+
 <section class="card">
   <h2>Riwayat pemilihan
     <button id="bCsv" class="btn sm">Unduh CSV</button>
@@ -154,6 +171,41 @@ var bc=null; try{ bc=new BroadcastChannel(CH); }catch(e){}
 var S, autoT=null, wantSel=null;
 function $(id){ return document.getElementById(id); }
 
+/* ====== RELAY ONLINE (ntfy) – sinkron antar perangkat ====== */
+var K_ROOM='politala_room_v2', K_RELAY='politala_relay_v2', RELAY_DEF='https://ntfy.sh';
+var qs=new URLSearchParams(location.search);
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+var RELAY=(qs.get('relay')||lsGet(K_RELAY)||RELAY_DEF).replace(/\/+$/,''); if(qs.get('relay')) lsSet(K_RELAY,RELAY);
+function genRoom(){
+  var c='abcdefghjkmnpqrstuvwxyz23456789', a=new Uint32Array(10); crypto.getRandomValues(a);
+  return Array.prototype.map.call(a,function(x){return c.charAt(x%c.length);}).join('');
+}
+var ROOM=(qs.get('room')||lsGet(K_ROOM)||genRoom()).toLowerCase().replace(/[^a-z0-9]/g,''); lsSet(K_ROOM,ROOM);
+function topic(){ return RELAY+'/politala-lucky-'+ROOM; }
+function displayUrl(){
+  var u=new URL('display.html',location.href); u.search=''; u.searchParams.set('room',ROOM);
+  if(RELAY!==RELAY_DEF) u.searchParams.set('relay',RELAY); return u.href;
+}
+var remoteLatest=null, remoteT=null, lastRemoteAlive=0, aliveES=null;
+function setRemote(ok){
+  $('rDot').classList.toggle('on',ok); $('rT').textContent=ok?'relay: tersambung':'relay: gagal, mencoba lagi…';
+}
+function sendRemote(p){ remoteLatest=p; trySend(); }
+function trySend(){
+  clearTimeout(remoteT); if(!remoteLatest) return;
+  var p=remoteLatest;
+  fetch(topic(),{method:'POST',body:JSON.stringify(p)}).then(function(r){
+    if(!r.ok) throw new Error(r.status);
+    if(remoteLatest===p) remoteLatest=null; setRemote(true);
+  }).catch(function(){ setRemote(false); remoteT=setTimeout(trySend,3000); });
+}
+function subAlive(){
+  if(aliveES){ try{ aliveES.close(); }catch(e){} aliveES=null; }
+  try{ aliveES=new EventSource(topic()+'-alive/sse'); aliveES.addEventListener('message',function(){ lastRemoteAlive=Date.now(); }); }catch(e){}
+}
+function renderRoom(){ $('roomC').textContent=ROOM.toUpperCase(); $('lnk').value=displayUrl(); }
+
 /* ====== ACAK AMAN (crypto, tanpa bias) ====== */
 function rnd(n){
   var a=new Uint32Array(1), max=Math.floor(4294967296/n)*n, x;
@@ -190,6 +242,7 @@ function commit(){
   try{ localStorage.setItem(K_PRIV,JSON.stringify(S)); localStorage.setItem(K_PUB,JSON.stringify(p)); }
   catch(e){ toast('Gagal menyimpan ke browser!'); }
   if(bc) bc.postMessage(p);
+  sendRemote(p);
   render();
 }
 
@@ -335,7 +388,7 @@ function csv(){
   a.download='hasil-lucky-number.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 function heartbeat(){
-  var t=Number(localStorage.getItem(K_ALIVE)||0), ok=Date.now()-t<5000;
+  var t=Number(lsGet(K_ALIVE)||0), ok=Date.now()-t<5000||Date.now()-lastRemoteAlive<25000;
   $('dot').classList.toggle('on',ok); $('dotT').textContent=ok?'Display terhubung':'Display belum terhubung';
 }
 
@@ -347,7 +400,18 @@ $('bShuffle').addEventListener('click',reshuffle);
 $('bApply').addEventListener('click',applySettings);
 $('bSaveCon').addEventListener('click',saveCon);
 $('bCsv').addEventListener('click',csv);
-$('bOpen').addEventListener('click',function(){ window.open('display.html','politala_display'); });
+function openDisplay(){ window.open(displayUrl(),'politala_display'); }
+$('bOpen').addEventListener('click',openDisplay);
+$('bOpen2').addEventListener('click',openDisplay);
+$('bCopy').addEventListener('click',function(){
+  var l=$('lnk'); l.select();
+  try{ navigator.clipboard.writeText(l.value).then(function(){ toast('Tautan disalin'); },function(){ document.execCommand('copy'); toast('Tautan disalin'); }); }
+  catch(e){ document.execCommand('copy'); toast('Tautan disalin'); }
+});
+$('bRoom').addEventListener('click',function(){
+  if(!confirm('Buat kode ruang baru? Display yang sedang terbuka harus memakai tautan/kode baru.')) return;
+  ROOM=genRoom(); lsSet(K_ROOM,ROOM); lastRemoteAlive=0; renderRoom(); subAlive(); sendRemote(pubOf()); toast('Kode ruang baru dibuat');
+});
 $('cSecret').addEventListener('change',function(){ S.secret=this.checked; commit(); });
 $('cAuto').addEventListener('change',function(){ S.auto=this.checked; commit(); });
 [].forEach.call(document.querySelectorAll('#seg button'),function(b){ b.addEventListener('click',function(){ setScreen(b.getAttribute('data-s')); }); });
@@ -363,8 +427,9 @@ addEventListener('storage',function(e){
   if(e.key===K_PRIV&&e.newValue){ try{ var s=JSON.parse(e.newValue); if(validState(s)){ S=s; render(); } }catch(x){} }
 });
 
-S=load(); wantSel=remaining()[0]||''; fillSettings(); commit();
+S=load(); wantSel=remaining()[0]||''; fillSettings(); renderRoom(); subAlive(); commit();
 setInterval(heartbeat,1000); heartbeat();
+setInterval(function(){ sendRemote(pubOf()); },300000);   /* segarkan cache relay tiap 5 menit */
 })();
 </script>
 </body>
