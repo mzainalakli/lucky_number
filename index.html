@@ -76,7 +76,7 @@ summary{cursor:pointer;color:var(--gold2);font-weight:600}
 /* ================= MONITOR ================= */
 body.mon{overflow:hidden;background:#000;font-family:var(--sans);color:#fff;user-select:none}
 body.mon.idle{cursor:none}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;
   background:
    radial-gradient(ellipse 60% 50% at 50% 0%,rgba(58,99,224,.55),transparent 70%),
    radial-gradient(ellipse 50% 40% at 0% 100%,rgba(30,63,174,.5),transparent 70%),
@@ -91,16 +91,16 @@ body.mon.idle{cursor:none}
 .frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(232,194,90,.25)}
 .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 14px 4px rgba(232,194,90,.7);opacity:0;animation:tw 5s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1.2)}}
-#stage header{position:absolute;top:56px;left:0;right:0;text-align:center;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
-#stage.title header{transform:translateY(250px)}
+.stage header{position:absolute;top:56px;left:0;right:0;text-align:center;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.stage.title header{transform:translateY(250px)}
 .t1{font-family:var(--serif);font-weight:800;font-size:58px;letter-spacing:.5em;padding-left:.5em;
   background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .t2{font-family:var(--serif);font-weight:800;font-size:100px;letter-spacing:.06em;line-height:1.1;margin-top:6px;text-shadow:0 6px 40px rgba(58,99,224,.8)}
 .line{width:560px;height:3px;margin:18px auto 14px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .t3{font-weight:700;font-size:40px;letter-spacing:.3em;padding-left:.3em;color:var(--gold2);animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{50%{text-shadow:0 0 30px rgba(248,231,160,.9)}}
-#mgrid{position:absolute;left:50%;bottom:62px;width:1500px;margin-left:-750px;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;transition:opacity .6s}
-#stage.title #mgrid{opacity:0;pointer-events:none}
+.mgrid{position:absolute;left:50%;bottom:62px;width:1500px;margin-left:-750px;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;transition:opacity .6s}
+.stage.title .mgrid{opacity:0;pointer-events:none}
 .mt{position:relative;height:var(--th,178px);border-radius:26px;border:3px solid var(--gold);
   background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -115,11 +115,11 @@ body.mon.idle{cursor:none}
 .mt .mchk{display:none;position:absolute;right:14px;top:10px;width:46px;height:46px;border-radius:50%;background:#aeb4c6;color:#1a2038;font:800 30px/46px var(--sans);text-align:center;font-style:normal}
 .mt.selected .mchk{display:block}
 .mt.selected span{background:none;color:#c0c5d4}
-#ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:20;
+.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:20;
   background:radial-gradient(circle at 50% 45%,#16349a 0,#071238 55%,#02061a 100%)}
-#ov.on{display:flex;animation:fadeIn .35s}
+.ov.on{display:flex;animation:fadeIn .35s}
 @keyframes fadeIn{from{opacity:0}}
-#ov .rays{top:-660px;opacity:.22}
+.ov .rays{top:-660px;opacity:.22}
 .who{position:absolute;top:90px;left:0;right:0;font-weight:800;font-size:54px;letter-spacing:.2em;color:#fff;text-transform:uppercase;display:none}
 .who small{display:block;font-size:26px;font-weight:700;letter-spacing:.5em;color:var(--gold2);margin-bottom:10px}
 .num{position:relative;font-family:var(--serif);font-weight:800;font-size:420px;line-height:1;
@@ -128,26 +128,39 @@ body.mon.idle{cursor:none}
 @keyframes zoomIn{from{transform:scale(.1) rotateY(540deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes beat{50%{transform:scale(1.12);filter:drop-shadow(0 0 80px #fff)}}
 .ring{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border:4px solid var(--gold);border-radius:50%;opacity:0}
-#ov.on .ring{animation:ring 1.3s ease-out infinite}
-#ov.on .ring:nth-child(2){animation-delay:.45s}
+.ov.on .ring{animation:ring 1.3s ease-out infinite}
+.ov.on .ring:nth-child(2){animation-delay:.45s}
 @keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(4.2);opacity:0}}
-#ov.reveal .ring{animation:none;opacity:0}
-#ov.reveal .num{animation:none;font-size:170px;margin-top:-30px;transition:font-size .6s;filter:drop-shadow(0 0 25px rgba(232,194,90,.8))}
+.ov.reveal .ring{animation:none;opacity:0}
+.ov.reveal .num{animation:none;font-size:170px;margin-top:-30px;transition:font-size .6s;filter:drop-shadow(0 0 25px rgba(232,194,90,.8))}
 .yj{font-weight:800;font-size:62px;letter-spacing:.3em;padding-left:.3em;color:var(--gold2);opacity:0;margin-top:10px}
-#ov.reveal .yj{animation:rise .8s .3s both}
+.ov.reveal .yj{animation:rise .8s .3s both}
 .jn{font-family:var(--serif);font-weight:800;font-size:112px;line-height:1.15;max-width:1700px;margin-top:26px;opacity:0;
   background:linear-gradient(180deg,#fff,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-#ov.reveal .jn{animation:nameIn 1.3s 1.5s both}
+.ov.reveal .jn{animation:nameIn 1.3s 1.5s both}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes nameIn{from{opacity:0;transform:scale(.6);filter:blur(30px) drop-shadow(0 0 0 #fff)}60%{filter:blur(0) drop-shadow(0 0 60px #fff)}to{opacity:1;transform:none;filter:drop-shadow(0 0 30px rgba(232,194,90,.7))}}
 .cf{position:absolute;top:-30px;width:14px;height:26px;opacity:.95;animation:fall linear forwards;z-index:25}
 @keyframes fall{to{transform:translateY(1200px) rotate(900deg)}}
-#cover{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:60}
-#stage.black #cover{opacity:1}
+.cover{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:60}
+.stage.black .cover{opacity:1}
 #mhint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100;display:flex;gap:12px;align-items:center;padding:10px 16px;border-radius:40px;background:rgba(4,11,34,.88);border:1px solid var(--gold);font:600 14px var(--sans);opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
 #mhint.show{opacity:1;pointer-events:auto}
 #mhint button{padding:8px 16px;border-radius:20px;border:0;background:var(--gold);color:var(--navy);font:800 13px var(--sans)}
 @media (prefers-reduced-motion:reduce){.rays,.mt::before,.spark{animation:none}}
+
+#monView{position:fixed;inset:0}
+.host{position:absolute;inset:0;overflow:hidden}
+#preview .host{position:relative;inset:auto;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;border:1px solid var(--line)}
+#pair{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;background:rgba(0,0,10,.88);font-family:'Segoe UI',Arial,sans-serif;cursor:default;user-select:text;padding:16px}
+#pair.on{display:flex}
+.pbox{width:min(620px,100%);max-height:100%;overflow:auto;padding:22px;border-radius:16px;background:linear-gradient(160deg,#10286e,#050f33);border:2px solid var(--gold);line-height:1.5}
+.pbox h2{color:var(--gold2);font-size:20px;margin-bottom:8px}
+.pbox p{color:var(--ink);font-size:14px;margin:6px 0}
+.pbox textarea{width:100%;height:84px;margin:8px 0;padding:8px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff;font:12px monospace;resize:none}
+.pbox button{padding:9px 14px;margin:2px 6px 2px 0;border-radius:9px;border:1px solid var(--gold);background:rgba(30,63,174,.7);color:#fff;font-weight:700;cursor:pointer}
+code{background:rgba(0,0,0,.4);padding:1px 6px;border-radius:4px}
+#opView textarea.code{font:12px monospace;height:84px}
 </style>
 </head>
 <body class="op">
@@ -160,6 +173,7 @@ body.mon.idle{cursor:none}
   <div class="right">
     <span id="dot" class="dot"></span><span id="dotT" class="sub">Monitor belum terbuka</span>
     <button id="bOpen" class="btn gold">Buka Monitor ↗</button>
+    <button id="bMonMode" class="btn sm" title="Jadikan tab ini sebagai monitor">Mode Monitor (tab ini)</button>
   </div>
 </div>
 
@@ -183,7 +197,9 @@ body.mon.idle{cursor:none}
   </section>
 
   <section class="card">
-    <h2>Kontrol</h2>
+    <h2>Kontrol &amp; pratinjau</h2>
+    <div id="preview"><div class="host"></div></div>
+    <p class="hint" style="margin:6px 0 12px">Pratinjau live: persis yang tampil di monitor.</p>
     <div id="stat" class="stat"></div>
 
     <label class="f">Peserta saat ini
@@ -219,6 +235,23 @@ body.mon.idle{cursor:none}
   <div id="hist"></div>
 </section>
 
+<details class="card" id="pairCard">
+  <summary>Monitor di perangkat / browser lain (tanpa internet)</summary>
+  <p class="hint">Kedua perangkat harus satu Wi-Fi atau hotspot yang sama (tidak harus ada internet). Cukup pairing sekali per sesi.</p>
+  <ol style="margin:8px 0 0 20px;line-height:1.7;font-size:14px">
+    <li>Di perangkat/browser monitor: buka file ini, klik <b>Mode Monitor (tab ini)</b>.</li>
+    <li>Di sini klik <b>1. Buat kode</b>, salin kodenya, tempel di layar monitor.</li>
+    <li>Monitor menampilkan kode balasan. Tempel di bawah, lalu klik <b>2. Sambungkan</b>.</li>
+  </ol>
+  <div class="row" style="margin-top:10px"><button id="rMake" class="btn sm">1. Buat kode</button><button id="rCopy" class="btn sm">Salin kode</button></div>
+  <textarea id="rOffer" class="code" readonly placeholder="Kode dari operator akan muncul di sini…"></textarea>
+  <label class="f">Kode balasan dari monitor
+    <textarea id="rAnswer" class="code" placeholder="Tempel kode balasan di sini…"></textarea>
+  </label>
+  <button id="rGo" class="btn sm" style="margin-top:8px">2. Sambungkan</button>
+  <p id="rList" class="hint">Belum ada perangkat tersambung.</p>
+</details>
+
 <details class="card">
   <summary>Pengaturan data</summary>
   <div class="two" style="margin-top:12px">
@@ -246,7 +279,23 @@ body.mon.idle{cursor:none}
 
 <!-- ============ MONITOR ============ -->
 <div id="monView">
-<div id="stage">
+  <div class="host" id="monHost"></div>
+  <div id="mhint"><span>Seret jendela ini ke layar acara</span><button id="bFull">FULLSCREEN (F)</button><button id="bPair">SAMBUNGKAN</button></div>
+  <div id="pair"><div class="pbox">
+    <h2>Hubungkan ke Operator</h2>
+    <p>Operator ada di perangkat atau browser lain? Tidak perlu internet, cukup satu Wi-Fi/hotspot yang sama.</p>
+    <p>1. Di Operator buka <b>Monitor di perangkat / browser lain</b> → <b>Buat kode</b>, salin, lalu tempel di bawah.</p>
+    <textarea id="pOffer" placeholder="Tempel kode dari operator di sini…"></textarea>
+    <button id="pGo">Buat kode balasan</button>
+    <p>2. Salin kode balasan ini, tempel di Operator lalu klik <b>Sambungkan</b>.</p>
+    <textarea id="pAnswer" readonly placeholder="Kode balasan akan muncul di sini…"></textarea>
+    <button id="pCopy">Salin kode balasan</button>
+    <p id="pMsg"></p>
+    <button id="pClose">Tutup</button><button id="pBack">Kembali ke Operator</button>
+  </div></div>
+</div>
+<template id="tplStage">
+<div class="stage">
   <div class="rays"></div>
   <div class="frame"></div>
   <header>
@@ -255,22 +304,21 @@ body.mon.idle{cursor:none}
     <div class="line"></div>
     <div class="t3">CHOOSE YOUR LUCKY NUMBER!</div>
   </header>
-  <div id="mgrid"></div>
+  <div class="mgrid"></div>
 
-  <div id="ov">
+  <div class="ov">
     <div class="rays"></div>
-    <div class="who" id="ovWho"><small>PESERTA</small><span id="ovWhoN"></span></div>
+    <div class="who"><small>PESERTA</small><span class="whon"></span></div>
     <div style="position:relative;display:flex;align-items:center;justify-content:center">
       <div class="ring"></div><div class="ring"></div>
-      <div class="num" id="ovNum"></div>
+      <div class="num ovnum"></div>
     </div>
     <div class="yj">YOUR JURY IS...</div>
-    <div class="jn" id="ovName"></div>
+    <div class="jn ovname"></div>
   </div>
-  <div id="cover"></div>
+  <div class="cover"></div>
 </div>
-<div id="mhint"><span>Seret jendela ini ke layar acara</span><button id="bFull">FULLSCREEN (F)</button></div>
-</div>
+</template>
 
 <script>
 (function(){
@@ -285,6 +333,98 @@ function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ ret
 function $(id){ return document.getElementById(id); }
 var bc=null; try{ bc=new BroadcastChannel(CH); }catch(e){}
 
+
+/* ====== KOMPONEN STAGE (dipakai monitor & pratinjau operator) ====== */
+function createStage(host){
+  var stage=$('tplStage').content.firstElementChild.cloneNode(true); host.appendChild(stage);
+  var grid=stage.querySelector('.mgrid'), ov=stage.querySelector('.ov'), ovNum=stage.querySelector('.ovnum'), ovName=stage.querySelector('.ovname');
+  var ovWho=stage.querySelector('.who'), ovWhoN=stage.querySelector('.whon');
+  var curV=-1, gridKey='', ovKey='', cfT=null;
+  function buildGrid(total,picked){
+    var key=total+'|'+picked.join(',');
+    if(key===gridKey) return; gridKey=key;
+    var rows=Math.ceil(total/5), h=Math.min(178,Math.floor((620-(rows-1)*28)/rows));
+    grid.style.setProperty('--th',h+'px'); grid.style.setProperty('--tf',Math.round(h*0.63)+'px');
+    grid.innerHTML='';
+    for(var i=0;i<total;i++){
+      var d=document.createElement('div'), sel=picked.indexOf(i+1)>-1;
+      d.className='mt'+(sel?' selected':''); d.style.setProperty('--d',(i*0.35)+'s');
+      d.innerHTML='<span>'+(i+1)+'</span><i class="mchk">✓</i>';
+      grid.appendChild(d);
+    }
+  }
+  function confetti(){
+    var cols=['#e8c25a','#f8e7a0','#ffffff','#3a63e0','#a8801f'];
+    for(var i=0;i<70;i++){
+      var c=document.createElement('div'); c.className='cf';
+      c.style.left=Math.random()*1920+'px'; c.style.background=cols[i%cols.length];
+      c.style.animationDuration=(2.4+Math.random()*2)+'s'; c.style.animationDelay=Math.random()*.6+'s';
+      ov.appendChild(c); (function(el){ setTimeout(function(){ el.remove(); },5500); })(c);
+    }
+  }
+  function showOv(p){
+    var c=p.current; if(!c) return;
+    var key=c.n+'|'+c.contestant;
+    if(!ov.classList.contains('on')||ovKey!==key){
+      ovKey=key; ovNum.textContent=c.n; ovName.textContent='';
+      ovWhoN.textContent=c.contestant; ovWho.style.display=c.contestant?'block':'none';
+      clearTimeout(cfT); ov.className='ov'; void ov.offsetWidth; ov.className='ov on';
+    }
+    if(p.phase==='reveal'&&c.juri&&!ov.classList.contains('reveal')){
+      ovName.textContent=c.juri; ov.classList.add('reveal');
+      clearTimeout(cfT); cfT=setTimeout(confetti,1200);
+    }
+  }
+  function hideOv(){ clearTimeout(cfT); ov.className='ov'; ovKey=''; }
+  function apply(p){
+    if(!p||!(p.v>curV)) return false; curV=p.v;
+    buildGrid(p.total||15,p.picked||[]);
+    stage.classList.toggle('title',p.screen==='title');
+    stage.classList.toggle('black',p.screen==='black');
+    if(p.phase==='idle'||!p.current) hideOv(); else showOv(p);
+    return true;
+  }
+  function fit(){ var s=Math.min(host.clientWidth/1920,host.clientHeight/1080); if(s>0) stage.style.transform='translate(-50%,-50%) scale('+s+')'; }
+  for(var i=0;i<22;i++){ var sp=document.createElement('div'); sp.className='spark';
+    sp.style.left=(60+Math.random()*1800)+'px'; sp.style.top=(60+Math.random()*960)+'px';
+    sp.style.animationDelay=(Math.random()*5)+'s'; sp.style.animationDuration=(3+Math.random()*4)+'s'; stage.insertBefore(sp,grid); }
+  buildGrid(15,[]); fit();
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(host); addEventListener('resize',fit);
+  return {apply:apply, fit:fit, version:function(){ return curV; }};
+}
+
+/* ====== PAIRING WebRTC TANPA INTERNET (kode disalin manual sekali) ====== */
+function b64(bytes){ var s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s); }
+function unb64(str){ var s=atob(str), a=new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+function enc(desc){
+  var s=JSON.stringify({type:desc.type,sdp:desc.sdp});
+  if(window.CompressionStream){
+    return new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()
+      .then(function(buf){ return 'Z'+b64(new Uint8Array(buf)); });
+  }
+  return Promise.resolve('P'+btoa(unescape(encodeURIComponent(s))));
+}
+function dec(str){
+  str=String(str||'').replace(/\s+/g,''); var k=str.charAt(0), body=str.slice(1);
+  if(k==='Z'&&window.DecompressionStream)
+    return new Response(new Blob([unb64(body)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text().then(JSON.parse);
+  if(k==='P') return Promise.resolve(JSON.parse(decodeURIComponent(escape(atob(body)))));
+  return Promise.reject(new Error('kode tidak valid'));
+}
+function waitIce(pc){
+  return new Promise(function(res){
+    if(pc.iceGatheringState==='complete') return res();
+    var done=false; function fin(){ if(!done){ done=true; res(); } }
+    pc.addEventListener('icegatheringstatechange',function(){ if(pc.iceGatheringState==='complete') fin(); });
+    setTimeout(fin,3500);
+  });
+}
+function copyText(el,ok){
+  el.select();
+  try{ navigator.clipboard.writeText(el.value).then(ok,function(){ document.execCommand('copy'); ok(); }); }
+  catch(e){ document.execCommand('copy'); ok(); }
+}
+
 if(MODE==='operator') operator(); else monitor();
 
 /* ================================================================== */
@@ -294,7 +434,8 @@ function operator(){
 var DEFAULT_JURORS=['Rina Pebriana, SE., M. Comm','Hj. Henny Hastuti, S.Sos','Muhammad Abdi Rahman'];
 var DEFAULT_PER=5, AUTO_MS=3000;
 var COLORS=['#e8c25a','#5aa9e8','#e8715a','#6fd08c','#c58af0','#f0a35a'];
-var S, autoT=null, wantSel=null, mons=[], bcAlive=0, memOnly=false;
+var S, autoT=null, wantSel=null, mons=[], bcAlive=0, memOnly=false, peers=[], pendingPeer=null;
+var pv=createStage($('preview').querySelector('.host'));
 
 function rnd(n){
   var a=new Uint32Array(1), max=Math.floor(4294967296/n)*n, x;
@@ -328,8 +469,11 @@ function pubOf(){
 function liveMons(){ mons=mons.filter(function(x){ return x.w&&!x.w.closed; }); return mons; }
 function send(w,p){ try{ w.postMessage({politala:1,type:'state',pub:p},'*'); }catch(e){} }
 function broadcast(p){
+  pv.apply(p);
   liveMons().forEach(function(x){ send(x.w,p); });
   if(bc) bc.postMessage({politala:1,type:'state',pub:p});
+  var s=JSON.stringify({politala:1,type:'state',pub:p});
+  peers.forEach(function(x){ if(x.ch&&x.ch.readyState==='open'){ try{ x.ch.send(s); }catch(e){} } });
 }
 function commit(){
   S.v=Math.max(S.v+1,Date.now());
@@ -483,6 +627,7 @@ function csv(){
 function heartbeat(){
   var now=Date.now(), ok=Date.now()-bcAlive<3500;
   liveMons().forEach(function(x){ if(now-x.last<3500) ok=true; });
+  peers.forEach(function(x){ if(x.ch&&x.ch.readyState==='open'&&now-x.last<4000) ok=true; });
   $('dot').classList.toggle('on',ok); $('dotT').textContent=ok?'Monitor terhubung':'Monitor belum terbuka';
 }
 function openMonitor(){
@@ -491,6 +636,10 @@ function openMonitor(){
   if(!w){ toast('Pop-up diblokir. Izinkan pop-up untuk halaman ini, lalu klik lagi.'); return; }
   var found=false; mons.forEach(function(m){ if(m.w===w) found=true; }); if(!found) mons.push({w:w,last:0});
   setTimeout(function(){ send(w,pubOf()); },300);
+  setTimeout(function(){
+    var ok=false; liveMons().forEach(function(x){ if(x.w===w&&x.last>0) ok=true; });
+    if(!ok) toast('Monitor belum terhubung. Jika jendela tidak muncul (umum di HP), pakai "Monitor di perangkat / browser lain" di bagian bawah.');
+  },3500);
   /* Chrome/Edge: jika ada layar kedua, pindahkan jendela monitor ke sana (butuh izin sekali) */
   try{
     if(window.getScreenDetails&&screen.isExtended){
@@ -523,103 +672,109 @@ document.addEventListener('keydown',function(e){
   else if(e.key.toLowerCase()==='b') setScreen(S.screen==='black'?'grid':'black');
 });
 addEventListener('storage',function(e){   /* tab operator lain di browser yang sama */
-  if(e.key===K_PRIV&&e.newValue){ try{ var s=JSON.parse(e.newValue); if(validState(s)){ S=s; render(); } }catch(x){} }
+  if(e.key===K_PRIV&&e.newValue){ try{ var s=JSON.parse(e.newValue); if(validState(s)){ S=s; render(); pv.apply(pubOf()); } }catch(x){} }
 });
 
-S=load(); wantSel=remaining()[0]||''; fillSettings(); commit();
-setInterval(heartbeat,1000); heartbeat();
+/* ---- sambungkan monitor di perangkat/browser lain (WebRTC) ---- */
+function renderPeers(){
+  peers=peers.filter(function(x){ return x.pending||(x.ch&&x.ch.readyState!=='closed'); });
+  var n=0; peers.forEach(function(x){ if(x.ch&&x.ch.readyState==='open') n++; });
+  $('rList').textContent=n?('Perangkat tersambung: '+n):'Belum ada perangkat tersambung.';
+}
+function onPeerMsg(peer,e){
+  try{ var d=JSON.parse(e.data);
+    if(d&&d.type==='hello'){ peer.last=Date.now(); if(d.v!==S.v) peer.ch.send(JSON.stringify({politala:1,type:'state',pub:pubOf()})); }
+  }catch(x){}
+}
+$('rMake').addEventListener('click',function(){
+  if(!window.RTCPeerConnection){ toast('Browser ini tidak mendukung WebRTC'); return; }
+  if(pendingPeer){ try{ pendingPeer.pc.close(); }catch(e){} }
+  var pc=new RTCPeerConnection({iceServers:[]}), ch=pc.createDataChannel('lucky'), peer={pc:pc,ch:ch,last:0,pending:true};
+  pendingPeer=peer; $('rOffer').value='Membuat kode…';
+  ch.onopen=function(){ peer.pending=false; peer.last=Date.now(); try{ ch.send(JSON.stringify({politala:1,type:'state',pub:pubOf()})); }catch(e){} renderPeers(); toast('Monitor tersambung'); };
+  ch.onclose=renderPeers;
+  ch.onmessage=function(e){ onPeerMsg(peer,e); };
+  pc.createOffer().then(function(o){ return pc.setLocalDescription(o); }).then(function(){ return waitIce(pc); })
+    .then(function(){ return enc(pc.localDescription); })
+    .then(function(code){ $('rOffer').value=code; peers.push(peer); renderPeers(); })
+    .catch(function(err){ $('rOffer').value=''; toast('Gagal membuat kode: '+err); });
+});
+$('rCopy').addEventListener('click',function(){ copyText($('rOffer'),function(){ toast('Kode disalin'); }); });
+$('rGo').addEventListener('click',function(){
+  if(!pendingPeer){ toast('Klik "1. Buat kode" dulu'); return; }
+  dec($('rAnswer').value).then(function(a){ return pendingPeer.pc.setRemoteDescription(a); })
+    .then(function(){ toast('Menyambungkan…'); })
+    .catch(function(){ toast('Kode balasan tidak valid atau sudah kedaluwarsa'); });
+});
+$('bMonMode').addEventListener('click',function(){ location.hash='#monitor'; });
+
+S=load(); wantSel=remaining()[0]||''; fillSettings(); commit(); renderPeers();
+setInterval(heartbeat,1000); heartbeat(); setInterval(renderPeers,2000);
 }
 
 /* ================================================================== */
 /*                               MONITOR                              */
 /* ================================================================== */
 function monitor(){
-var stage=$('stage'), grid=$('mgrid'), ov=$('ov'), ovNum=$('ovNum'), ovName=$('ovName'), ovWho=$('ovWho'), ovWhoN=$('ovWhoN');
-var curV=-1, gridKey='', ovKey='', cfT=null;
-
-function buildGrid(total,picked){
-  var key=total+'|'+picked.join(',');
-  if(key===gridKey) return; gridKey=key;
-  var rows=Math.ceil(total/5), h=Math.min(178,Math.floor((620-(rows-1)*28)/rows));
-  grid.style.setProperty('--th',h+'px'); grid.style.setProperty('--tf',Math.round(h*0.63)+'px');
-  grid.innerHTML='';
-  for(var i=0;i<total;i++){
-    var d=document.createElement('div'), sel=picked.indexOf(i+1)>-1;
-    d.className='mt'+(sel?' selected':''); d.style.setProperty('--d',(i*0.35)+'s');
-    d.innerHTML='<span>'+(i+1)+'</span><i class="mchk">✓</i>';
-    grid.appendChild(d);
-  }
-}
-function showOv(p){
-  var c=p.current; if(!c) return;
-  var key=c.n+'|'+c.contestant;
-  if(!ov.classList.contains('on')||ovKey!==key){
-    ovKey=key; ovNum.textContent=c.n; ovName.textContent='';
-    ovWhoN.textContent=c.contestant; ovWho.style.display=c.contestant?'block':'none';
-    clearTimeout(cfT); ov.className=''; void ov.offsetWidth; ov.className='on';
-  }
-  if(p.phase==='reveal'&&c.juri&&!ov.classList.contains('reveal')){
-    ovName.textContent=c.juri; ov.classList.add('reveal');
-    clearTimeout(cfT); cfT=setTimeout(confetti,1200);
-  }
-}
-function hideOv(){ clearTimeout(cfT); ov.className=''; ovKey=''; }
-function confetti(){
-  var cols=['#e8c25a','#f8e7a0','#ffffff','#3a63e0','#a8801f'];
-  for(var i=0;i<70;i++){
-    var c=document.createElement('div'); c.className='cf';
-    c.style.left=Math.random()*1920+'px'; c.style.background=cols[i%cols.length];
-    c.style.animationDuration=(2.4+Math.random()*2)+'s'; c.style.animationDelay=Math.random()*.6+'s';
-    ov.appendChild(c); (function(el){ setTimeout(function(){ el.remove(); },5500); })(c);
-  }
-}
-function apply(p){
-  if(!p||!(p.v>curV)) return; curV=p.v;
-  buildGrid(p.total||15,p.picked||[]);
-  stage.classList.toggle('title',p.screen==='title');
-  stage.classList.toggle('black',p.screen==='black');
-  if(p.phase==='idle'||!p.current) hideOv(); else showOv(p);
-}
-
-/* terima state: langsung dari operator (postMessage), antar-tab (BroadcastChannel), cadangan (localStorage) */
-addEventListener('message',function(e){ var d=e.data; if(d&&d.politala===1&&d.type==='state') apply(d.pub); });
-if(bc) bc.onmessage=function(e){ var d=e.data; if(d&&d.politala===1&&d.type==='state') apply(d.pub); };
-function readPub(){ try{ apply(JSON.parse(lsGet(K_PUB))); }catch(e){} }
+var m=createStage($('monHost')), rtcCh=null, rtcPc=null;
+addEventListener('message',function(e){ var d=e.data; if(d&&d.politala===1&&d.type==='state') m.apply(d.pub); });
+if(bc) bc.onmessage=function(e){ var d=e.data; if(d&&d.politala===1&&d.type==='state') m.apply(d.pub); };
+function readPub(){ try{ m.apply(JSON.parse(lsGet(K_PUB))); }catch(e){} }
 addEventListener('storage',function(e){ if(e.key===K_PUB) readPub(); });
 setInterval(readPub,1000);
 /* "hello" tiap detik: memberi tahu operator bahwa monitor hidup, sekaligus minta state bila tertinggal */
 function hello(){
-  var m={politala:1,type:'hello',v:curV};
-  try{ if(window.opener&&!window.opener.closed) window.opener.postMessage(m,'*'); }catch(e){}
-  if(bc) bc.postMessage(m);
+  var msg={politala:1,type:'hello',v:m.version()};
+  try{ if(window.opener&&!window.opener.closed) window.opener.postMessage(msg,'*'); }catch(e){}
+  if(bc) bc.postMessage(msg);
+  if(rtcCh&&rtcCh.readyState==='open'){ try{ rtcCh.send(JSON.stringify(msg)); }catch(e){} }
 }
 setInterval(hello,1000); hello();
 
-/* skala 16:9, fullscreen, petunjuk, kursor */
-function fit(){ var s=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform='translate(-50%,-50%) scale('+s+')'; }
-addEventListener('resize',fit); fit();
+/* pairing ke operator di perangkat/browser lain */
+var pair=$('pair'), pMsg=$('pMsg');
+function showPair(on){ pair.classList.toggle('on',on); }
+$('bPair').addEventListener('click',function(){ showPair(true); });
+$('pClose').addEventListener('click',function(){ showPair(false); });
+$('pBack').addEventListener('click',function(){ location.hash='#operator'; });
+$('pCopy').addEventListener('click',function(){ copyText($('pAnswer'),function(){ pMsg.textContent='Kode balasan disalin. Tempel di Operator.'; }); });
+$('pGo').addEventListener('click',function(){
+  if(!window.RTCPeerConnection){ pMsg.textContent='Browser ini tidak mendukung WebRTC.'; return; }
+  pMsg.textContent='Membuat kode balasan…';
+  dec($('pOffer').value).then(function(offer){
+    if(rtcPc){ try{ rtcPc.close(); }catch(e){} }
+    var pc=rtcPc=new RTCPeerConnection({iceServers:[]});
+    pc.ondatachannel=function(ev){
+      rtcCh=ev.channel;
+      rtcCh.onopen=function(){ hello(); showPair(false); };
+      rtcCh.onmessage=function(me){ try{ var d=JSON.parse(me.data); if(d&&d.politala===1&&d.type==='state') m.apply(d.pub); }catch(x){} };
+    };
+    return pc.setRemoteDescription(offer).then(function(){ return pc.createAnswer(); })
+      .then(function(a){ return pc.setLocalDescription(a); }).then(function(){ return waitIce(pc); })
+      .then(function(){ return enc(pc.localDescription); });
+  }).then(function(code){ $('pAnswer').value=code; pMsg.textContent='Salin kode balasan ini lalu tempel di Operator → Sambungkan.'; })
+    .catch(function(){ pMsg.textContent='Kode dari operator tidak valid. Buat kode baru di Operator.'; });
+});
+/* tidak ada data masuk (tanpa operator di browser ini)? tawarkan pairing */
+setTimeout(function(){ if(m.version()<0&&!(window.opener&&!window.opener.closed)) showPair(true); },3500);
+
 function toggleFull(){
   var d=document.documentElement;
   if(!document.fullscreenElement&&!document.webkitFullscreenElement){ (d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d); }
   else { (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
 }
 $('bFull').addEventListener('click',toggleFull);
-document.addEventListener('keydown',function(e){ if(e.key.toLowerCase()==='f') toggleFull(); });
-document.addEventListener('dblclick',toggleFull);
+document.addEventListener('keydown',function(e){ if(e.target.tagName==='TEXTAREA') return; if(e.key.toLowerCase()==='f') toggleFull(); });
+document.addEventListener('dblclick',function(e){ if(!pair.classList.contains('on')) toggleFull(); });
 var hint=$('mhint'), ct;
 function isFull(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
 function wake(){
   document.body.classList.remove('idle'); if(!isFull()) hint.classList.add('show');
-  clearTimeout(ct); ct=setTimeout(function(){ document.body.classList.add('idle'); hint.classList.remove('show'); },3500);
+  clearTimeout(ct); ct=setTimeout(function(){ if(pair.classList.contains('on')) return; document.body.classList.add('idle'); hint.classList.remove('show'); },3500);
 }
-document.addEventListener('mousemove',wake); document.addEventListener('fullscreenchange',function(){ hint.classList.remove('show'); });
-wake();
-
-for(var i=0;i<22;i++){ var s=document.createElement('div'); s.className='spark';
-  s.style.left=(60+Math.random()*1800)+'px'; s.style.top=(60+Math.random()*960)+'px';
-  s.style.animationDelay=(Math.random()*5)+'s'; s.style.animationDuration=(3+Math.random()*4)+'s'; stage.insertBefore(s,grid); }
-
-buildGrid(15,[]); readPub();
+document.addEventListener('mousemove',wake); document.addEventListener('touchstart',wake);
+document.addEventListener('fullscreenchange',function(){ hint.classList.remove('show'); });
+wake(); readPub();
 }
 })();
 </script>

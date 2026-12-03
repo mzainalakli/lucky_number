@@ -9,6 +9,10 @@ Grand Final Duta Kampus Politala 2026.
 3. Klik dua kali di jendela monitor (atau tekan **F**) untuk fullscreen.
 4. Di Operator: klik angka → **REVEAL** → **TUTUP**.
 
-Operator dan Monitor harus di komputer & browser yang sama (dibuka dari tombol di Operator). Komunikasinya langsung antar-jendela, sehingga responsif (~puluhan milidetik) dan tidak butuh jaringan. Pembagian juri hanya ada di Operator; Monitor baru menerima nama juri saat reveal. Font sudah tertanam di file.
+Pratinjau live monitor tampil di panel Operator.
+
+**Monitor di perangkat/browser lain (tanpa internet):** buka file di perangkat monitor → *Mode Monitor (tab ini)*. Di Operator buka kartu *Monitor di perangkat / browser lain* → *Buat kode* → tempel di monitor → salin kode balasan → tempel di Operator → *Sambungkan*. Kedua perangkat harus satu Wi-Fi/hotspot (internet tidak perlu).
+
+Jalur utama (jendela monitor dari tombol di Operator) hanya bekerja di komputer & browser yang sama. Komunikasinya langsung antar-jendela, sehingga responsif (~puluhan milidetik) dan tidak butuh jaringan. Pembagian juri hanya ada di Operator; Monitor baru menerima nama juri saat reveal. Font sudah tertanam di file.
 
 Pintasan Operator: Space = reveal/tutup, Esc = batalkan, B = layar hitam.
