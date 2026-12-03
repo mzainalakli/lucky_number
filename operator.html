@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPERATOR – Lucky Number | Duta Kampus Politala 2026</title>
+<style>
+:root{--navy:#040b22;--navy2:#0a1a4a;--royal:#1e3fae;--royal2:#3a63e0;--gold:#e8c25a;--gold2:#f8e7a0;--ink:#e9edff;--mut:#8f9bc7;--line:rgba(232,194,90,.35);--ok:#4cd187;--bad:#e8715a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Montserrat,Arial,sans-serif;background:linear-gradient(180deg,var(--navy2),var(--navy));color:var(--ink);min-height:100vh;padding:16px;font-size:15px}
+button,select,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top b{color:var(--gold);letter-spacing:.2em}
+.top .sub{color:var(--mut);font-size:13px}
+.right{display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--bad);display:inline-block}
+.dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:rgba(30,63,174,.55);font-weight:600}
+.btn:hover:not(:disabled){background:var(--royal2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.danger{border-color:var(--bad);background:rgba(160,40,40,.45)}
+.btn.sm{padding:7px 10px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+h2 label{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400;display:flex;gap:6px;align-items:center}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tile{height:92px;border-radius:14px;border:2px solid var(--gold);background:rgba(255,255,255,.07);color:var(--gold2);font:800 38px/1 Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+.tile small{font:600 11px/1.1 'Segoe UI',Arial,sans-serif;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c,#fff)}
+.tile:hover:not(:disabled){background:rgba(248,231,160,.25)}
+.tile:disabled{cursor:not-allowed}
+.tile.taken{border-color:#59607a;color:#7d86a6;background:rgba(255,255,255,.03)}
+.tile.dim:not(.taken){opacity:.5}
+.stat{padding:12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);line-height:1.5;min-height:74px}
+.stat b{color:var(--gold2)}
+label.f{display:block;margin-top:12px;color:var(--mut);font-size:13px}
+select,textarea,input[type=number]{width:100%;margin-top:4px;padding:9px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px}
+.main{width:100%;padding:18px;font-size:19px;font-weight:800;letter-spacing:.06em;margin-top:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);border:0;border-radius:12px}
+.main:disabled{background:rgba(255,255,255,.12);color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;padding:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:9px}
+.seg button.on{background:var(--royal2);border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:var(--mut);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.empty{color:var(--mut);padding:10px 0}
+details.card{margin-top:14px}
+summary{cursor:pointer;color:var(--gold2);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:30px;background:var(--gold);color:var(--navy);font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+#toast.on{opacity:1}
+.hint{color:var(--mut);font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><b>OPERATOR</b> <span class="sub">· Lucky Number – Grand Final Duta Kampus Politala 2026</span></div>
+  <div class="right">
+    <span id="dot" class="dot"></span><span id="dotT" class="sub">Display belum terhubung</span>
+    <button id="bOpen" class="btn sm">Buka Display ↗</button>
+  </div>
+</div>
+
+<main>
+  <section class="card">
+    <h2>Pilih angka
+      <label><input type="checkbox" id="cSecret"> tampilkan juri di grid (rahasia)</label>
+    </h2>
+    <div id="grid"></div>
+    <p class="hint">Klik angka yang disebut peserta. Display baru menampilkan angka itu; nama juri baru muncul setelah tombol REVEAL.</p>
+  </section>
+
+  <section class="card">
+    <h2>Kontrol</h2>
+    <div id="stat" class="stat"></div>
+
+    <label class="f">Peserta saat ini
+      <select id="cSel"></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="cAuto"> Auto-reveal 3 detik setelah angka dipilih</label>
+
+    <button id="bMain" class="main">–</button>
+    <div class="row" style="margin-top:8px">
+      <button id="bCancel" class="btn" style="flex:1">Batalkan pilihan (Esc)</button>
+    </div>
+
+    <h3>Layar display</h3>
+    <div class="seg row" id="seg">
+      <button data-s="grid">Grid angka</button>
+      <button data-s="title">Judul saja</button>
+      <button data-s="black">Hitam (B)</button>
+    </div>
+
+    <h3>Koreksi &amp; darurat</h3>
+    <div class="row">
+      <button id="bUndo" class="btn sm">Undo pilihan terakhir</button>
+      <button id="bReset" class="btn sm danger">Reset pilihan</button>
+      <button id="bShuffle" class="btn sm danger">Acak ulang juri</button>
+    </div>
+  </section>
+</main>
+
+<section class="card">
+  <h2>Riwayat pemilihan
+    <button id="bCsv" class="btn sm">Unduh CSV</button>
+  </h2>
+  <div id="hist"></div>
+</section>
+
+<details class="card">
+  <summary>Pengaturan data</summary>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <label class="f">Nama juri (satu per baris, min. 2)
+        <textarea id="tJur"></textarea>
+      </label>
+      <label class="f">Jumlah angka per juri
+        <input type="number" id="nPer" min="1" max="10">
+      </label>
+      <button id="bApply" class="btn sm danger" style="margin-top:10px">Terapkan, acak ulang &amp; reset</button>
+      <p class="hint">Total angka = jumlah juri × angka per juri. Maksimal 30.</p>
+    </div>
+    <div>
+      <label class="f">Daftar peserta (satu per baris, opsional)
+        <textarea id="tCon"></textarea>
+      </label>
+      <button id="bSaveCon" class="btn sm" style="margin-top:10px">Simpan daftar peserta</button>
+      <p class="hint">Peserta yang sudah memilih otomatis hilang dari daftar pilihan.</p>
+    </div>
+  </div>
+</details>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+/* ====== KONFIGURASI ====== */
+var DEFAULT_JURORS=['Rina Pebriana, SE., M. Comm','Hj. Henny Hastuti, S.Sos','Muhammad Abdi Rahman'];
+var DEFAULT_PER=5;
+var AUTO_MS=3000;
+
+/* ====== KUNCI SINKRONISASI (harus sama dengan display.html) ====== */
+var K_PRIV='politala_priv_v2', K_PUB='politala_pub_v2', K_ALIVE='politala_alive_v2', CH='politala_lucky_v2';
+var COLORS=['#e8c25a','#5aa9e8','#e8715a','#6fd08c','#c58af0','#f0a35a'];
+var bc=null; try{ bc=new BroadcastChannel(CH); }catch(e){}
+
+var S, autoT=null, wantSel=null;
+function $(id){ return document.getElementById(id); }
+
+/* ====== ACAK AMAN (crypto, tanpa bias) ====== */
+function rnd(n){
+  var a=new Uint32Array(1), max=Math.floor(4294967296/n)*n, x;
+  do{ crypto.getRandomValues(a); x=a[0]; }while(x>=max);
+  return x%n;
+}
+function shuffle(jurors,per){
+  var a=[]; jurors.forEach(function(n){ for(var i=0;i<per;i++) a.push(n); });
+  for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ====== STATE ====== */
+function fresh(jurors,per,contestants){
+  return {v:0,jurors:jurors,perJuri:per,assign:shuffle(jurors,per),history:[],phase:'idle',current:null,
+          screen:'grid',contestants:contestants||[],auto:false,secret:false};
+}
+function validState(s){
+  return s && Array.isArray(s.jurors) && Array.isArray(s.assign) && Array.isArray(s.history) &&
+         s.assign.length===s.jurors.length*s.perJuri;
+}
+function load(){
+  try{ var s=JSON.parse(localStorage.getItem(K_PRIV)); if(validState(s)) return s; }catch(e){}
+  return fresh(DEFAULT_JURORS,DEFAULT_PER,[]);
+}
+function pubOf(){
+  var c=S.current, cur=null;
+  if(c) cur={n:c.n, contestant:c.contestant||'', juri:(S.phase==='reveal')?S.assign[c.n-1]:null}; /* juri HANYA dikirim saat reveal */
+  return {v:S.v,total:S.assign.length,picked:S.history.map(function(h){return h.n;}),phase:S.phase,screen:S.screen,current:cur};
+}
+function commit(){
+  S.v=Math.max(S.v+1,Date.now());
+  var p=pubOf();
+  try{ localStorage.setItem(K_PRIV,JSON.stringify(S)); localStorage.setItem(K_PUB,JSON.stringify(p)); }
+  catch(e){ toast('Gagal menyimpan ke browser!'); }
+  if(bc) bc.postMessage(p);
+  render();
+}
+
+/* ====== AKSI ====== */
+function taken(n){ return S.history.some(function(h){return h.n===n;}); }
+function pick(n){
+  if(S.phase!=='idle'||taken(n)) return;
+  var who=$('cSel').value;
+  S.history.push({n:n,juri:S.assign[n-1],contestant:who,at:Date.now()});
+  S.current={n:n,contestant:who}; S.phase='spin';
+  if(S.screen==='black') S.screen='grid';
+  commit();
+  if(S.auto) autoT=setTimeout(reveal,AUTO_MS);
+}
+function reveal(){
+  clearTimeout(autoT);
+  if(S.phase!=='spin') return;
+  S.phase='reveal'; commit();
+}
+function closeRes(){
+  if(S.phase!=='reveal') return;
+  S.phase='idle'; S.current=null;
+  wantSel=remaining()[0]||'';
+  commit();
+}
+function cancel(){
+  if(S.phase!=='spin') return;
+  clearTimeout(autoT);
+  var h=S.history.pop(); wantSel=h.contestant;
+  S.phase='idle'; S.current=null; commit();
+}
+function mainAct(){ if(S.phase==='spin') reveal(); else if(S.phase==='reveal') closeRes(); }
+function undo(){
+  if(S.phase!=='idle'||!S.history.length) return;
+  var l=S.history[S.history.length-1];
+  if(!confirm('Batalkan pilihan terakhir (angka '+l.n+(l.contestant?' – '+l.contestant:'')+')?')) return;
+  S.history.pop(); wantSel=l.contestant; commit(); toast('Pilihan terakhir dibatalkan');
+}
+function resetAll(){
+  if(!confirm('Reset semua pilihan? Pembagian juri TIDAK berubah.')) return;
+  clearTimeout(autoT); S.history=[]; S.phase='idle'; S.current=null;
+  wantSel=S.contestants[0]||''; commit(); toast('Semua angka aktif kembali');
+}
+function reshuffle(){
+  if(!confirm('Acak ulang pembagian juri dan kosongkan semua pilihan?')) return;
+  clearTimeout(autoT); S.assign=shuffle(S.jurors,S.perJuri); S.history=[]; S.phase='idle'; S.current=null;
+  wantSel=S.contestants[0]||''; commit(); toast('Juri berhasil diacak ulang');
+}
+function lines(t){ return t.split('\n').map(function(x){return x.trim();}).filter(Boolean); }
+function applySettings(){
+  var j=lines($('tJur').value), per=parseInt($('nPer').value,10);
+  if(j.length<2||!(per>=1)||j.length*per>30){ toast('Isi minimal 2 juri; total angka maksimal 30'); return; }
+  if(!confirm('Terapkan pengaturan? Pembagian juri diacak ulang dan semua pilihan di-reset.')) return;
+  clearTimeout(autoT);
+  var keep={screen:S.screen,auto:S.auto,secret:S.secret,v:S.v,contestants:S.contestants};
+  S=fresh(j,per,keep.contestants); S.screen=keep.screen; S.auto=keep.auto; S.secret=keep.secret; S.v=keep.v;
+  wantSel=S.contestants[0]||''; commit(); toast('Pengaturan diterapkan');
+}
+function saveCon(){
+  S.contestants=lines($('tCon').value); wantSel=remaining()[0]||''; commit(); toast('Daftar peserta disimpan');
+}
+function setScreen(s){ S.screen=s; commit(); }
+
+/* ====== RENDER ====== */
+function remaining(){
+  var used={}; S.history.forEach(function(h){ if(h.contestant) used[h.contestant]=1; });
+  return S.contestants.filter(function(c){return !used[c];});
+}
+function short(n){ return n.length>16? n.slice(0,15)+'…' : n; }
+function renderGrid(){
+  var g=$('grid'); g.innerHTML='';
+  for(var i=0;i<S.assign.length;i++){
+    (function(n){
+      var h=S.history.filter(function(x){return x.n===n;})[0];
+      var jIdx=S.jurors.indexOf(S.assign[n-1]);
+      var b=document.createElement('button');
+      b.className='tile'+(h?' taken':'')+(S.phase!=='idle'?' dim':'');
+      b.disabled=!!h||S.phase!=='idle';
+      b.style.setProperty('--c',COLORS[jIdx%COLORS.length]);
+      var num=document.createElement('span'); num.textContent=n; b.appendChild(num);
+      if(h||S.secret){ var sm=document.createElement('small'); sm.textContent=short(S.assign[n-1]); b.appendChild(sm); }
+      b.title=h?('Dipilih'+(h.contestant?' oleh '+h.contestant:'')+' → '+h.juri):('Angka '+n);
+      b.addEventListener('click',function(){ pick(n); });
+      g.appendChild(b);
+    })(i+1);
+  }
+}
+function renderSel(){
+  var sel=$('cSel');
+  if(S.phase!=='idle'&&S.current){
+    sel.innerHTML=''; var o=document.createElement('option'); o.textContent=S.current.contestant||'— tanpa nama —'; sel.appendChild(o);
+    sel.disabled=true; return;
+  }
+  var rem=remaining(), cur=(wantSel!==null)?wantSel:sel.value;
+  sel.innerHTML='';
+  var o0=document.createElement('option'); o0.value=''; o0.textContent='— tanpa nama —'; sel.appendChild(o0);
+  rem.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
+  sel.value=(cur===''||rem.indexOf(cur)>-1)?cur:(rem[0]||'');
+  wantSel=null; sel.disabled=false;
+}
+function renderSide(){
+  var st=$('stat'), done=S.history.length, tot=S.assign.length, c=S.current;
+  var who=c&&c.contestant?(' oleh <b>'+esc(c.contestant)+'</b>'):'';
+  if(S.phase==='idle') st.innerHTML='<b>SIAP.</b> Menunggu angka dipilih.<br>Terpilih '+done+' dari '+tot+' angka.';
+  else if(S.phase==='spin') st.innerHTML='<b>Angka '+c.n+'</b> dipilih'+who+'.<br>Display sedang menampilkan angka. Tekan REVEAL untuk membuka juri.'+(S.secret?'<br>Juri: <b>'+esc(S.assign[c.n-1])+'</b>':'');
+  else st.innerHTML='<b>Juri terungkap:</b> '+esc(S.assign[c.n-1])+'<br>Angka '+c.n+who+'. Tekan TUTUP untuk kembali ke grid.';
+
+  var m=$('bMain');
+  if(S.phase==='spin'){ m.textContent='REVEAL JURI  (Space)'; m.disabled=false; }
+  else if(S.phase==='reveal'){ m.textContent='TUTUP & KEMBALI  (Space)'; m.disabled=false; }
+  else { m.textContent='PILIH ANGKA DI SEBELAH KIRI'; m.disabled=true; }
+  $('bCancel').disabled=S.phase!=='spin';
+  $('bUndo').disabled=S.phase!=='idle'||!done;
+  $('bReset').disabled=S.phase!=='idle';
+  $('bShuffle').disabled=S.phase!=='idle';
+  [].forEach.call(document.querySelectorAll('#seg button'),function(b){ b.classList.toggle('on',b.getAttribute('data-s')===S.screen); });
+  $('cSecret').checked=!!S.secret; $('cAuto').checked=!!S.auto;
+  renderSel();
+}
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function hhmmss(t){ var d=new Date(t); return d.toTimeString().slice(0,8); }
+function renderHist(){
+  var h=$('hist');
+  if(!S.history.length){ h.innerHTML='<p class="empty">Belum ada pemilihan.</p>'; return; }
+  var r='<table><tr><th>#</th><th>Peserta</th><th>Angka</th><th>Juri</th><th>Waktu</th></tr>';
+  S.history.forEach(function(x,i){
+    r+='<tr><td>'+(i+1)+'</td><td>'+(esc(x.contestant)||'–')+'</td><td>'+x.n+'</td><td>'+esc(x.juri)+'</td><td>'+hhmmss(x.at)+'</td></tr>';
+  });
+  h.innerHTML=r+'</table>';
+}
+function render(){ renderGrid(); renderSide(); renderHist(); }
+function fillSettings(){
+  $('tJur').value=S.jurors.join('\n'); $('nPer').value=S.perJuri; $('tCon').value=S.contestants.join('\n');
+}
+
+/* ====== LAIN-LAIN ====== */
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){e.classList.remove('on');},2200); }
+function csv(){
+  var rows=[['No','Peserta','Angka','Juri','Waktu']];
+  S.history.forEach(function(x,i){ rows.push([i+1,x.contestant||'',x.n,x.juri,new Date(x.at).toLocaleString('id-ID')]); });
+  var t='﻿'+rows.map(function(r){ return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(','); }).join('\r\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));
+  a.download='hasil-lucky-number.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+function heartbeat(){
+  var t=Number(localStorage.getItem(K_ALIVE)||0), ok=Date.now()-t<5000;
+  $('dot').classList.toggle('on',ok); $('dotT').textContent=ok?'Display terhubung':'Display belum terhubung';
+}
+
+$('bMain').addEventListener('click',mainAct);
+$('bCancel').addEventListener('click',cancel);
+$('bUndo').addEventListener('click',undo);
+$('bReset').addEventListener('click',resetAll);
+$('bShuffle').addEventListener('click',reshuffle);
+$('bApply').addEventListener('click',applySettings);
+$('bSaveCon').addEventListener('click',saveCon);
+$('bCsv').addEventListener('click',csv);
+$('bOpen').addEventListener('click',function(){ window.open('display.html','politala_display'); });
+$('cSecret').addEventListener('change',function(){ S.secret=this.checked; commit(); });
+$('cAuto').addEventListener('change',function(){ S.auto=this.checked; commit(); });
+[].forEach.call(document.querySelectorAll('#seg button'),function(b){ b.addEventListener('click',function(){ setScreen(b.getAttribute('data-s')); }); });
+
+document.addEventListener('keydown',function(e){
+  var t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||t==='BUTTON') return;
+  if(e.code==='Space'||e.key==='Enter'){ e.preventDefault(); mainAct(); }
+  else if(e.key==='Escape') cancel();
+  else if(e.key.toLowerCase()==='b') setScreen(S.screen==='black'?'grid':'black');
+});
+/* jika ada tab operator lain di browser yang sama, ikuti perubahannya */
+addEventListener('storage',function(e){
+  if(e.key===K_PRIV&&e.newValue){ try{ var s=JSON.parse(e.newValue); if(validState(s)){ S=s; render(); } }catch(x){} }
+});
+
+S=load(); wantSel=remaining()[0]||''; fillSettings(); commit();
+setInterval(heartbeat,1000); heartbeat();
+})();
+</script>
+</body>
+</html>
