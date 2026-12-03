@@ -21,7 +21,7 @@ jobs:
       - name: Siapkan folder publish
         run: |
           mkdir _site
-          cp index.html operator.html display.html _site/
+          cp index.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

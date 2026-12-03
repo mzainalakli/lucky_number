@@ -1,11 +1,14 @@
 # Lucky Number – Meet Your Jury
 Grand Final Duta Kampus Politala 2026.
 
-- `operator.html` – panel kontrol (pilih angka, reveal, riwayat, undo/reset, pengaturan)
-- `display.html` – tampilan bersih untuk monitor acara (F / klik dua kali = fullscreen)
-- `index.html` – halaman awal
+**Satu file: `index.html`.** Bisa dibuka langsung dengan klik dua kali (tanpa internet, tanpa server, tanpa kode akses), atau lewat GitHub Pages.
 
-Sinkronisasi:
-- **Beda perangkat/browser**: lewat relay publik [ntfy.sh](https://ntfy.sh). Operator membuat *kode ruang* acak; buka tautan Display dari panel operator (atau buka `display.html` lalu isi kode ruang). Untuk relay sendiri, tambahkan `?relay=https://alamat-ntfy-anda` pada operator.html.
-- **Browser yang sama**: tetap sinkron langsung lewat localStorage + BroadcastChannel (cadangan jika internet putus).
- Pembagian juri hanya ada di halaman operator; display baru menerima nama juri saat reveal.
+## Cara pakai
+1. Buka `index.html` → halaman **Operator**.
+2. Klik **Buka Monitor ↗** (izinkan pop-up bila diminta). Seret jendela monitor ke layar/proyektor acara.
+3. Klik dua kali di jendela monitor (atau tekan **F**) untuk fullscreen.
+4. Di Operator: klik angka → **REVEAL** → **TUTUP**.
+
+Operator dan Monitor harus di komputer & browser yang sama (dibuka dari tombol di Operator). Komunikasinya langsung antar-jendela, sehingga responsif (~puluhan milidetik) dan tidak butuh jaringan. Pembagian juri hanya ada di Operator; Monitor baru menerima nama juri saat reveal. Font sudah tertanam di file.
+
+Pintasan Operator: Space = reveal/tutup, Esc = batalkan, B = layar hitam.
